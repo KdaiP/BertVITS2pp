@@ -1,0 +1,40 @@
+# Shared
+torch
+torchaudio
+torchcodec
+transformers
+huggingface-hub
+tqdm
+
+# Speech server and WebUI
+fastapi
+uvicorn
+av
+python-multipart
+
+# Training
+numpy
+numba
+tensorboard
+
+# Tokenizer: language detection and text segmentation
+fast-langdetect
+split-lang
+# Tokenizer: Mandarin and Cantonese
+jieba
+pypinyin
+ToJyutping
+# Tokenizer: English
+g2p_en
+nltk
+inflect
+wordsegment
+# Tokenizer: Japanese
+pyopenjtalk-plus[onnxruntime]
+SudachiPy
+SudachiDict-core
+# Tokenizer: Korean
+jamo
+g2pk2
+mecab-python3
+mecab-ko-dic

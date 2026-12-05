@@ -1,0 +1,24 @@
+--index-url https://pypi.org/simple
+--only-binary=mecab-python3
+
+numpy
+fast-langdetect
+split-lang
+
+pypinyin
+jieba
+ToJyutping
+
+g2p_en
+nltk
+inflect
+wordsegment
+
+pyopenjtalk-plus[onnxruntime]
+SudachiPy
+SudachiDict-core
+
+jamo
+g2pk2
+mecab-python3
+mecab-ko-dic
