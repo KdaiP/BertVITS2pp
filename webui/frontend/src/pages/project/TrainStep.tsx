@@ -26,7 +26,7 @@ export default function TrainStep({ info, go }: { info: ProjectInfo; go: (s: Ste
   const dialog = useDialog();
   const { run } = useAction();
   const start = useStartTask();
-  const { tasks, pool, system } = useStore();
+  const { tasks, pool, system, models } = useStore();
   const [schema, setSchema] = useState<SchemaField[]>([]);
   const [data, setData] = useState<TrainInfo | null>(null);
   const [config, setConfig] = useState<Record<string, any>>({});
@@ -53,10 +53,13 @@ export default function TrainStep({ info, go }: { info: ProjectInfo; go: (s: Ste
   const loadLists = useCallback(() => api(`${base}/checkpoints`).then(setLists).catch(() => undefined), [base]);
 
   useEffect(() => void run(load), [load, run, active?.status]);
-  // A new checkpoint can only appear when the step crosses a save interval (or the run / an export ends).
-  const saveEvery = Number(config.save_interval) || 0;
-  const saveTick = step !== undefined && saveEvery > 0 ? Math.floor(step / saveEvery) : -1;
-  useEffect(() => void loadLists(), [loadLists, active?.id, saveTick, exporting.length]);
+  // Progress can arrive before the checkpoint is on disk. The model list changes after the save.
+  useEffect(() => {
+    void loadLists();
+    if (!active?.id) return;
+    const timer = window.setInterval(loadLists, 30_000);
+    return () => window.clearInterval(timer);
+  }, [loadLists, active?.id, models, exporting.length]);
   const ckptSteps = lists.checkpoints.map((c) => c.step).filter((x) => x !== undefined).join(",");
   const setField = useCallback((name: string, value: any) => setConfig((c) => ({ ...c, [name]: value })), []);
 

@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { defaultRangeExtractor, useVirtualizer } from "@tanstack/react-virtual";
 import { Check, ChevronDown, ChevronRight, Dices, Download, Unlink, FileDown, FileUp, ListMusic, Pause, Play, Plus, Redo2, RefreshCw, SkipBack, SkipForward, Sparkles, Square, Trash2, Undo2, X } from "lucide-react";
-import { api, copyText, del, download, post, put, saveBlob } from "../lib/api";
+import { api, ApiError, copyText, del, download, post, put, saveBlob } from "../lib/api";
 import { debounce, hms, secs } from "../lib/format";
 import { useI18n, useT } from "../lib/i18n";
 import { useConsumeParam } from "../lib/nav";
@@ -189,11 +189,14 @@ export default function Dialogue() {
     let alive = true;
     api<Project>(`/api/dialogues/${enc(current)}`)
       .then((p) => alive && setProject({ ...EMPTY, ...p, settings: { ...EMPTY.settings, ...p.settings } }))
-      .catch(() => alive && setProject(null));
+      .catch((e) => {
+        // Forget missing projects so recreating the same name triggers a fresh load.
+        if (alive && e instanceof ApiError && e.status === 404) setCurrent("");
+      });
     return () => {
       alive = false;
     };
-  }, [current, saver]);
+  }, [current, saver, setCurrent]);
 
   const update = useCallback(
     (fn: (p: Project) => Project) =>
@@ -419,7 +422,8 @@ export default function Dialogue() {
   const create = async () => {
     const name = await dialog.prompt({ title: t("new_project"), placeholder: t("project_name") });
     if (!name) return;
-    await run(() => put(`/api/dialogues/${enc(name)}`, { ...EMPTY, script: SAMPLE }));
+    const saved = await run(() => put(`/api/dialogues/${enc(name)}`, { ...EMPTY, script: SAMPLE }));
+    if (!saved) return;
     await listNames();
     setCurrent(name);
   };

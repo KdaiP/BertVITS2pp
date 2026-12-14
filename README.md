@@ -1,6 +1,6 @@
 <div align="center">
 
-# BertVITS2pp
+![BertVITS2pp](assets/banner.jpg)
 
 **English** | [简体中文](README.zh-CN.md)
 
@@ -445,3 +445,6 @@ We thank the following open-source projects for the technical foundations and id
 - [VITS](https://github.com/jaywalnut310/vits/tree/main)
 - [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS/tree/main)
 - [ModernBERT-CJE](https://github.com/KdaiP/ModernBERT-CJE)
+- [Descript Audio Codec (DAC)](https://github.com/descriptinc/descript-audio-codec)
+- [Stable Audio Tools](https://github.com/Stability-AI/stable-audio-tools)
+- [BigVGAN](https://github.com/NVIDIA/BigVGAN)
